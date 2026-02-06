@@ -1,70 +1,133 @@
-# Getting Started with Create React App
+Frontend – Anything AI Task Management
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+*** Project Overview ***
 
-## Available Scripts
+This frontend is a simple React.js application built to demonstrate and interact with the backend API for the Task Management system.
 
-In the project directory, you can run:
+Features include:
 
-### `npm start`
+- User Registration & Login (with role selection: user/admin)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- JWT-based authentication for accessing protected routes
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Dashboard to view, add, and delete tasks
 
-### `npm test`
+- Role-based UI: Admins can see all tasks; Users see only their own
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Error & success messages displayed from backend responses
 
-### `npm run build`
+***  Project Structure  ***
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+frontend/
+│
+├── src/
+│   ├── pages/
+│   │   ├── Register.jsx        # User registration page
+│   │   ├── Login.jsx           # User login page
+│   │   └── Dashboard.jsx       # Task management dashboard
+│   │
+│   ├── services/
+│   │   └── api.js              # Axios/fetch calls to backend API
+│   │
+│   ├── App.jsx                 # React Router setup
+│   └── main.jsx                # Entry point
+│
+├── package.json
+├── .env                        # Optional frontend environment variables
+└── README.md
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+***  Features  ***
 
-### `npm run eject`
+1. Authentication
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Register Page
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Enter email, password, and role (user/admin)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Sends POST request to backend /auth/register
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Login Page
 
-## Learn More
+- Enter email & password
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Stores JWT token in localStorage
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Redirects to Dashboard on successful login
 
-### Code Splitting
+2. Dashboard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- Fetches tasks from backend /tasks endpoint using JWT authentication
 
-### Analyzing the Bundle Size
+- Admins see all tasks; Users see own tasks only
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Add new task
 
-### Making a Progressive Web App
+- Delete tasks (immediate UI update after deletion)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+3. Error Handling
 
-### Advanced Configuration
+- Shows backend error messages for invalid inputs, failed login, or unauthorized actions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- Alerts or inline messages for success/failure
 
-### Deployment
+***  Technologies Used  ***
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- React.js (Functional components & Hooks)
 
-### `npm run build` fails to minify
+- React Router v6 for routing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Fetch API for HTTP requests
+
+- CSS for basic styling
+
+- localStorage for storing JWT token
+
+***  Setup Instructions  ***
+
+1. Clone the repository
+   
+git clone https://github.com/umaGannamani/AnythingAI-frontend.git
+
+cd frontend
+
+2. Install dependencies
+   
+npm install
+
+3. Configure environment variables
+
+(Optional: if you want to use .env for backend URL)
+
+REACT_API_URL=http://localhost:5000/api/v1
+
+4. Run locally
+   
+npm start
+
+
+- The app will open at http://localhost:3000
+
+- Make sure your backend is running locally or use the deployed backend URL
+
+5. Deploying Frontend
+
+- You can deploy on Vercel or Netlify
+
+- Make sure the backend URL in api.js points to your live backend
+
+***  Backend Integration  ***
+
+- Base URL: https://anythingai-backend-a8jw.onrender.com/api/v1
+
+- All requests are authenticated with JWT stored in localStorage
+
+- Task endpoints:
+
+  GET /tasks – fetch tasks
+
+  POST /tasks – create task
+
+  DELETE /tasks/:id – delete task
+
+**** Remember: When deploying frontend, use the live backend URL for fetch requests in api.js.
